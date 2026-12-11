@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Final Visualization</title>
+
+      <style>
+    body{
+      font-family: Arial;
+      text-align: left;
+    }
+
+    .links{
+      text-align: left;
+    }
+
+    h2, h3, p{
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .figure{
+      display: block;
+      max-width: 600px;
+      width: 100%;
+      height: auto;
+      margin: 20px auto;
+    }
+
+  </style>
+</head>
+
+<body>
+<div class="links">
+  <a href="index.html">Visualization</a>
+  <a href="documentation.html">Documentation</a>
+</div>
+
+<h2>Documentation</h2>
+
+<h3>Design Process</h3>
+<p>I’m a data science student currently enrolled in two separate statistics courses, so linear correlation has been top of mind lately. Some cursory browsing on Kaggle led me to this dataset about college dropouts, which I had a personal connection to given that I was one. The combination of these specific circumstances led me to imagine a scatterplot visualization that I could use to identify and compare different linear correlates with GPA (for this, I used gpa_semester_2 because it was more normally distributed). There were many variables to consider comparing within the dataset, but I chose the factors that have been most relevant to me personally: units_enrolled (credit hours), attendance_rate, and sleep_hours. These are the three variables that have had an outsized impact on my educational outcomes, so I wanted to see what the data say.</p>
+<img src="scatterplot.png" class="figure">
+<p>The first major issue I encountered involved the population size. There are a hundred thousand records in this dataset, and the plot of those points took forever to load and looked like a mess. I decided to follow a standard statistical procedure and sample the data set instead, choosing only two hundred total points to plot (every five hundredth row). This made the visual much clearer. I also decided partway through the design process that I would abandon the line of best fit from the concept sketch. It just became too cumbersome to try and figure out with the x axis being toggled.</p>
+
+<h3>Rationale of Design Choices</h3>
+<p>In terms of style choices, I felt it would be most appropriate to keep things pretty simple. I’ve been working in R for my statistics classes this semester, and many of the ggplot visualizations we’ve built in that context have been fairly minimal. The only real style element that took some effort was the legend, which can either uniformly color code all the points, or color code them according to enrollment status. Since enrollment status is a binary categorical variable, it made sense to color code them on two opposite extremes, and for this visualization, I thought green and purple provided a pleasing contrast. A button below the chart can be clicked to toggle these two states.</p>
+<p>I also decided during the building process that the dropdown in concept should change to a radio element. Dropdowns seem appropriate when the user needs to choose from a long list of options, but since the list of correlates only includes three distinct factors, it reduced the clicking dramatically to just have the elements all visible at once. I also moved that detail (along with the enrollment button) below the chart instead of above, as it felt more natural.</p>
+
+<h3>Discovery</h3>
+<p>This dataset was compiled to help analysts look into what specific factors are most associated with dropping out of college. The bland conclusion of this work is simply that of all the factors, GPA was unsurprisingly most relevant to whether or not a student dropped out. Even so, there were other interesting peripheral findings. As expected, class attendance had a positive linear association with higher grade point averages. What was novel was that the other two factors, sleep and course load, didn’t seem to have much relationship to overall performance at all. It’s possible that a more robust suite of tests would reveal some other, non-linear relationship, but I was surprised by this result nonetheless. If I were to work more on this project in the future, I would love to figure out how to improve the statistical analysis elements like what can be done in R, such as adding a line of best fit, calculating residuals, or creating confidence/prediction intervals.</p>
+</body>
+
+</html>
